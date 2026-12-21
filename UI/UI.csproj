@@ -5,12 +5,12 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <Nullable>enable</Nullable>
     <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
-    <AssemblyName>Mesen</AssemblyName>
+    <AssemblyName>Nesun</AssemblyName>
     <RootNamespace>Mesen</RootNamespace>
     <StartupObject>Mesen.Program</StartupObject>
     <Version>2.2.1</Version>
     <FileVersion>2.2.1</FileVersion>
-    <Copyright>(C) 2014-2026 Sour</Copyright>
+    <Copyright>(C) 2014-2026 Sour, 2006-201? VR Technology</Copyright>
   </PropertyGroup>
 	<PropertyGroup>
 		<!-- This security feature is new in .NET 9 and can decrease performance by around 10% when enabled. -->
