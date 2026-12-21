@@ -143,6 +143,11 @@ void NesPpu<T>::Run(uint64_t runTo)
 {
 	do {
 		//Always need to run at least once, check condition at the end of the loop (slightly faster)
+		//Core/NES/NesPpu.h (around line 145)
+		uint8_t _paletteRAM[0x20] = {};
+		uint8_t _spriteRAM[0x100] = {};
+		uint8_t _secondarySpriteRAM[0x20] = {};
+		
 		Exec();
 		_masterClock += _masterClockDivider;
 	} while(_masterClock + _masterClockDivider <= runTo);
