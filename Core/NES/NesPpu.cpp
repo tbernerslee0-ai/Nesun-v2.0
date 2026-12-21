@@ -420,6 +420,14 @@ template<class T> void NesPpu<T>::WriteRam(uint16_t addr, uint8_t value)
 		SetOpenBus(0xFF, value);
 	}
 
+	if(addr >= 0x2010 && addr <= 0x0201F) {
+		_vtPpuRegs[addr & 0x0F] = value;
+		// Bit 2 of $2010 enables 4bpp background; Bit 3 enables 4bpp sprites
+		_is4bppBg = (_vtPpuRegs[0x00] & 0x04) != 0;
+		_is4bppSprite = (_vtPpuRegs[0x00] & 0x08) != 0;
+		return;
+	}
+
 	switch(GetRegisterID(addr)) {
 		case PpuRegisters::Control:
 			if(GetPpuModel() >= PpuModel::Ppu2C05A && GetPpuModel() <= PpuModel::Ppu2C05E) {
