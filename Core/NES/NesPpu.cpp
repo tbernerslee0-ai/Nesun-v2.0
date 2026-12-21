@@ -418,6 +418,9 @@ template<class T> void NesPpu<T>::WriteRam(uint16_t addr, uint8_t value)
 {
 	if(addr != 0x4014) {
 		SetOpenBus(0xFF, value);
+		_openBus = value;
+		_openBusDecayStamp[0] = _frameCount;
+		// ...
 	}
 
 	if(addr >= 0x2010 && addr <= 0x0201F) {
