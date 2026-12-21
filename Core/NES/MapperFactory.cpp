@@ -167,6 +167,7 @@
 #include "NES/Mappers/Txc/Txc22211A.h"
 #include "NES/Mappers/Txc/Txc22211B.h"
 #include "NES/Mappers/Txc/Txc22211C.h"
+#include "NES/Mappers/VTxx/OneBus.h"
 #include "NES/Mappers/Unlicensed/A65AS.h"
 #include "NES/Mappers/Unlicensed/Ac08.h"
 #include "NES/Mappers/Unlicensed/ActionEnterprises.h"
@@ -520,7 +521,7 @@ BaseMapper* MapperFactory::GetMapperFromID(RomData& romData)
 		case 254: return new MMC3_254();
 		case 255: return new Bmc255();
 
-		case 256: break; //ONEBUS
+		case 256: return new OneBus();
 		case 257: break; //PEC-586
 		case 258: return new Unl158B();
 		case 259: return new MMC3_BmcF15();
