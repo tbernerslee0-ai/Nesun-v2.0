@@ -23,7 +23,8 @@ The latest stable version is available from the [releases page on GitHub](https:
 
 * Other builds are also available in the [Actions](https://github.com/nesdev-org/MesenCE/actions/workflows/build.yml?query=branch%3Amaster) tab.
 * **macOS**: Builds are self-signed and will require approval via Gatekeeper before they are able to be run.  
-* **SteamOS**: See [SteamOS.md](SteamOS.md)  
+* **SteamOS**: See [SteamOS.md](SteamOS.md)
+* **All part of the show!** Just a joke update of MesenCE  
 
 ## Compiling
 
