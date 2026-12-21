@@ -50,3 +50,15 @@ struct NesHeader
 	VsSystemType GetVsSystemType();
 	PpuModel GetVsSystemPpuModel();
 };
+
+enum class NesExtendedConsoleType : uint8_t {
+    Regular = 0x00,
+    VsSystem = 0x01,
+    PlayChoice10 = 0x02,
+    DecimalMode = 0x03, // VT01 STN
+    Vt02 = 0x04,
+    Vt03 = 0x05,
+    Vt09 = 0x06,
+    Vt32 = 0x07,
+    Vt369 = 0x08
+};
