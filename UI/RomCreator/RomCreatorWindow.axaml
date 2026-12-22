@@ -1,10 +1,71 @@
 <Window xmlns="https://github.com"
         xmlns:x="http://microsoft.com"
+        xmlns:rc="using:Nesun.RomCreator"
         x:Class="Nesun.RomCreator.RomCreatorWindow"
         Title="Nesun - Create ROMs"
-        Width="960" Height="640"
+        Width="1024" Height="680"
         WindowStartupLocation="CenterScreen">
-    <DockPanel Margin="10">
+    <Window.Resources>
+        <!-- Reusable Template for a Scratch Block Card -->
+        <DataTemplate x:Key="ScratchBlockTemplate" x:DataType="rc:ScratchBlock">
+            <Border Background="{Binding CardColor}" CornerRadius="6" Padding="10" Margin="0,0,0,8">
+                <StackPanel Spacing="6">
+                    <!-- Top Row: Block Title, Inputs, Reorder & Delete -->
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4">
+                            <Button Content="↑" Padding="6,2" Click="OnMoveBlockUpClick" Tag="{Binding}" ToolTip.Tip="Move Up" />
+                            <Button Content="↓" Padding="6,2" Click="OnMoveBlockDownClick" Tag="{Binding}" ToolTip.Tip="Move Down" />
+                            <Button Content="✕" Padding="6,2" Background="#991B1B" Foreground="White" Click="OnDeleteBlockClick" Tag="{Binding}" ToolTip.Tip="Remove Block" />
+                        </StackPanel>
+
+                        <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding DisplayTitle}" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,0" />
+
+                            <!-- Button Selector (for WhenButtonPressed) -->
+                            <ComboBox ItemsSource="{x:Static rc:ScratchBlock.AllButtons}"
+                                      SelectedItem="{Binding Button}"
+                                      IsVisible="{Binding IsEventBlock}"
+                                      Width="100" Margin="0,0,8,0" />
+
+                            <!-- Sprite Index (0-63) -->
+                            <StackPanel Orientation="Horizontal" IsVisible="{Binding UsesSprite}" Margin="0,0,8,0">
+                                <TextBlock Text="Sprite:" Foreground="White" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                <NumericUpDown Value="{Binding SpriteIndex}" Minimum="0" Maximum="63" Width="105" />
+                            </StackPanel>
+
+                            <!-- Value 1 (X / Delta / Tile ID / Bank #) -->
+                            <StackPanel Orientation="Horizontal" IsVisible="{Binding UsesValue1}" Margin="0,0,8,0">
+                                <TextBlock Text="Val 1:" Foreground="White" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                <NumericUpDown Value="{Binding Value1}" Minimum="-128" Maximum="255" Width="110" />
+                            </StackPanel>
+
+                            <!-- Value 2 (Y / Palette) -->
+                            <StackPanel Orientation="Horizontal" IsVisible="{Binding UsesValue2}" Margin="0,0,8,0">
+                                <TextBlock Text="Val 2:" Foreground="White" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                <NumericUpDown Value="{Binding Value2}" Minimum="0" Maximum="255" Width="110" />
+                            </StackPanel>
+                        </WrapPanel>
+                    </DockPanel>
+
+                    <!-- Nested C-Block Container (for WhenButtonPressed) -->
+                    <Border IsVisible="{Binding IsEventBlock}"
+                            Background="#22000000" CornerRadius="4" Padding="10,8,6,6" Margin="14,2,0,0">
+                        <StackPanel Spacing="6">
+                            <ItemsControl ItemsSource="{Binding Children}"
+                                          ItemTemplate="{StaticResource ScratchBlockTemplate}" />
+                            <Button Content="+ Add Action Inside"
+                                    Click="OnAddChildBlockClick"
+                                    Tag="{Binding}"
+                                    HorizontalAlignment="Left"
+                                    Padding="8,3" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel Margin="12">
         <!-- Top Project Setup Toolbar -->
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,10">
             <TextBlock Text="Target:" VerticalAlignment="Center" />
@@ -22,16 +83,50 @@
                 <ComboBoxItem Content="256 - OneBus" Tag="256" />
             </ComboBox>
 
-            <Button Content="Build &amp; Run" Click="OnBuildAndRunClick" />
+            <Button Content="▶ Build &amp; Run" Background="#16A34A" Foreground="White" FontWeight="Bold" Click="OnBuildAndRunClick" />
+            <TextBlock x:Name="StatusText" VerticalAlignment="Center" Opacity="0.8" />
         </StackPanel>
 
         <!-- Scratch-style Workspace Tabs -->
         <TabControl>
             <TabItem Header="Code (Blocks)">
-                <Border BorderBrush="Gray" BorderThickness="1" Padding="12">
-                    <TextBlock Text="Drop Scratch-style blocks here..." Opacity="0.6" />
-                </Border>
+                <Grid ColumnDefinitions="210,12,*" Margin="0,8,0,0">
+                    <!-- Left Column: Block Palette -->
+                    <Border Grid.Column="0" BorderBrush="#44888888" BorderThickness="1" CornerRadius="6" Padding="8">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Block Palette" FontWeight="Bold" Margin="0,0,0,4" />
+
+                            <TextBlock Text="Events" FontSize="11" Opacity="0.7" />
+                            <Button Content="+ If Button Pressed" Background="#D9A400" Foreground="White" HorizontalAlignment="Stretch" Tag="WhenButtonPressed" Click="OnAddPaletteBlockClick" />
+
+                            <TextBlock Text="Motion" FontSize="11" Opacity="0.7" Margin="0,6,0,0" />
+                            <Button Content="+ Change X by" Background="#3B82F6" Foreground="White" HorizontalAlignment="Stretch" Tag="MoveX" Click="OnAddPaletteBlockClick" />
+                            <Button Content="+ Change Y by" Background="#3B82F6" Foreground="White" HorizontalAlignment="Stretch" Tag="MoveY" Click="OnAddPaletteBlockClick" />
+                            <Button Content="+ Go to X / Y" Background="#3B82F6" Foreground="White" HorizontalAlignment="Stretch" Tag="SetSpritePosition" Click="OnAddPaletteBlockClick" />
+
+                            <TextBlock Text="Looks" FontSize="11" Opacity="0.7" Margin="0,6,0,0" />
+                            <Button Content="+ Set Tile &amp; Palette" Background="#8B5CF6" Foreground="White" HorizontalAlignment="Stretch" Tag="SetSpriteTile" Click="OnAddPaletteBlockClick" />
+
+                            <TextBlock Text="Mapper (4 / 256)" FontSize="11" Opacity="0.7" Margin="0,6,0,0" />
+                            <Button Content="+ Switch PRG Bank" Background="#EA580C" Foreground="White" HorizontalAlignment="Stretch" Tag="SwitchPrgBank" Click="OnAddPaletteBlockClick" />
+                            <Button Content="+ Switch CHR Bank" Background="#EA580C" Foreground="White" HorizontalAlignment="Stretch" Tag="SwitchChrBank" Click="OnAddPaletteBlockClick" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Right Column: Active Script Stack -->
+                    <Border Grid.Column="2" BorderBrush="#44888888" BorderThickness="1" CornerRadius="6" Padding="10">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Forever Loop (Runs at 60Hz NMI)" FontWeight="Bold" Margin="0,0,0,8" />
+                            <ScrollViewer>
+                                <ItemsControl x:Name="ScriptBlocksControl"
+                                              ItemsSource="{Binding RootBlocks}"
+                                              ItemTemplate="{StaticResource ScratchBlockTemplate}" />
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+                </Grid>
             </TabItem>
+
             <TabItem Header="Tiles &amp; Palettes">
                 <StackPanel Spacing="8" Margin="10">
                     <TextBlock Text="Use Nesun's built-in editors to draw sprites and tiles:" />
