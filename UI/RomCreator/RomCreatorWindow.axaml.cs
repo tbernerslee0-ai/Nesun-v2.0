@@ -42,7 +42,7 @@ namespace Nesun.RomCreator
             if (sender is Button btn && btn.Tag is ScratchBlock parentBlock)
             {
                 // Adds a MoveX action inside the C-block (user can also add others via code/context)
-                parentBlock.Children.Add(new ScratchBlock { Type = BlockType.MoveX, SpriteIndex = 0, Value1 = 1 });
+                parentBlock.Children.Add(CreateDefaultBlock(parentBlock.SelectedChildType));
             }
         }
 
