@@ -2675,6 +2675,7 @@ E
 			<Value ID="Pal">PAL</Value>
 			<Value ID="NtscAndPal">NTSC and PAL</Value>
 			<Value ID="Dendy">Dendy</Value>
+			<Label ID="CreateRoms">Create ROMs...</Label>
 		</Enum>
 		<Enum ID="TvSystem">
 			<Value ID="NesFamicomDendy">NES / Famicom / Dendy</Value>
