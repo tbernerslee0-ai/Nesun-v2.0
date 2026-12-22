@@ -16,12 +16,40 @@ namespace Nesun.RomCreator
             DebugWindowManager.OpenDebugWindow(DebugWindow.TileEditor);
         }
 
+		  private readonly RomBuilderService _builder = new RomBuilderService();
+        private readonly BlockTranspiler _transpiler = new BlockTranspiler();
+		 
         private void OnBuildAndRunClick(object? sender, RoutedEventArgs e)
         {
             string target = (TargetComboBox.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "NES_NTSC";
             int mapper = int.Parse((MapperComboBox.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "0");
 
-            // Next: pass target, mapper, and block tree into RomBuilderService
+            // Example block tree
+			  var blocks = new List<ScratchBlock>
+			  {
+				  new ScratchBlock { Type = BlockType.SetSpriteTile, SpriteIndex = 0, Value1 = 0x01, Value2 = 0 },
+				  new ScratchBlock
+				  {
+					  Type = BlockType.WhenButtonPressed,
+					  Button = NesButton.Right,
+					  Children = { new ScratchBlock { Type = BlockType.MoveX, SpriteIndex = 0, Value1 = 2 } }
+				  },
+				  new ScratchBlock
+				  {
+					  Type = BlockType.WhenButtonPressed,
+					  Button = NesButton.Left,
+					  Children = { new ScratchBlock { Type = BlockType.MoveX, SpriteIndex = 0, Value1 = -2 } }
+				  }
+				  new ScratchBlock
+				  {
+					  Type = BlockType.WhenButtonPressed,
+					  Button = NesButton.A,
+					  Children = { new ScratchBlock { Type = BlockType.SwitchChrBank, Value1 = 2 } }
+				  }
+			  };
+
+			  string generatedAsm = _transpiler.Transpile(blocks, mapper);
+			  _builder.BuildAndBootRom(target, mapper, generatedAsm);
         }
 		 private readonly RomBuilderService _builder = new RomBuilderService();
 
