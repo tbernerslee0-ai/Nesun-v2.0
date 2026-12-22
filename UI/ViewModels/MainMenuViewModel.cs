@@ -11,6 +11,7 @@ using Mesen.Interop;
 using Mesen.Localization;
 using Mesen.Utilities;
 using Mesen.Windows;
+using Nesun.RomCreator;
 using System;
 using System.Collections.Generic;
 using System.IO;
