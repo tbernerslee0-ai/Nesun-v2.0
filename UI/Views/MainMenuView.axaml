@@ -18,6 +18,7 @@
 
 	<DockPanel Background="{DynamicResource MesenMenuBackground}">
 		<c:MesenMenu Name="ActionMenu" DockPanel.Dock="Left">
+		   <MenuItem Header="Create ROMs..." Command="{Binding OpenRomCreatorCommand}" />
 			<MenuItem Header="{l:Translate mnuFile}" ItemsSource="{Binding FileMenuItems}" />
 			<MenuItem Header="{l:Translate mnuGame}" ItemsSource="{Binding GameMenuItems}" />
 			<MenuItem Header="{l:Translate mnuOptions}" ItemsSource="{Binding OptionsMenuItems}" />
