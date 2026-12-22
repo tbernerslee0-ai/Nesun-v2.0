@@ -36,7 +36,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## License
 
-Mesen is available under the GPL V3 license.  Full text here: <http://www.gnu.org/licenses/gpl-3.0.en.html>
+Mesen or Nesun is available under the GPL V3 license.  Full text here: <http://www.gnu.org/licenses/gpl-3.0.en.html>
 
 Copyright (C) 2014-2026 Sour, 2026 contributors
 
