@@ -164,6 +164,14 @@ namespace Mesen.ViewModels
 			};
 		}
 
+		new MenuAction() {
+			Action = () => {
+				RomCreatorWindow wnd = new RomCreatorWindow();
+				wnd.Show();
+			}
+			Label = "CreateRoms"
+		};
+		
 		private MainMenuAction GetRecentMenuItem(int index)
 		{
 			return new MainMenuAction() {
