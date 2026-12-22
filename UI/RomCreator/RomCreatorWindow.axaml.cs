@@ -102,9 +102,26 @@ namespace Nesun.RomCreator
 
         private void OnOpenTileEditorClick(object? sender, RoutedEventArgs e)
         {
+			   EnsureProjectRomLoaded();
             DebugWindowManager.OpenDebugWindow(DebugWindow.TileEditor);
         }
 
+		  private void OnOpenPaletteViewerClick(object? sender, RoutedEventArgs e)
+		  {
+			  EnsureProjectRomLoaded();
+			  DebugWindowManager.OpenDebugWindow(DebugWindow.PaletteViewer);
+		  }
+
+		  private void EnsureProjectRomLoaded()
+		  {
+			  string target = (TargetComboBox.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "NES_NTSC";
+			  int mapper = int.Parse((MapperComboBox.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "0");
+
+			  // Builds and loads the initial ROM if not yet running so Tile/Palette editors attach to it
+			  string generatedAsm = _transpiler.Transpile(RootBlocks, mapper);
+			  _builder.BuildAndBootRom(target, mapper, generatedAsm);
+		  }
+		 
         private void OnBuildAndRunClick(object? sender, RoutedEventArgs e)
         {
             try
