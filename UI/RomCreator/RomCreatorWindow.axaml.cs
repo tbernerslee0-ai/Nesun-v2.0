@@ -7,6 +7,7 @@ using Mesen.Debugger.Utilities;
 namespace Nesun.RomCreator
 {
     public partial class RomCreatorWindow : Window
+	 public BlockType SelectedChildType { get; set; } = BlockType.MoveX;
     {
         private readonly RomBuilderService _builder = new RomBuilderService();
         private readonly BlockTranspiler _transpiler = new BlockTranspiler();
