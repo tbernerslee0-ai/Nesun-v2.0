@@ -1,0 +1,43 @@
+<Window xmlns="https://github.com"
+        xmlns:x="http://microsoft.com"
+        x:Class="Nesun.RomCreator.RomCreatorWindow"
+        Title="Nesun - Create ROMs"
+        Width="960" Height="640"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="10">
+        <!-- Top Project Setup Toolbar -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,10">
+            <TextBlock Text="Target:" VerticalAlignment="Center" />
+            <ComboBox x:Name="TargetComboBox" SelectedIndex="0" Width="150">
+                <ComboBoxItem Content="NES (NTSC)" Tag="NES_NTSC" />
+                <ComboBoxItem Content="NES (PAL)" Tag="NES_PAL" />
+                <ComboBoxItem Content="VT03" Tag="VT03" />
+                <ComboBoxItem Content="VT09 / OneBus" Tag="VT09" />
+            </ComboBox>
+
+            <TextBlock Text="Mapper:" VerticalAlignment="Center" />
+            <ComboBox x:Name="MapperComboBox" SelectedIndex="0" Width="160">
+                <ComboBoxItem Content="0 - NROM" Tag="0" />
+                <ComboBoxItem Content="4 - MMC3" Tag="4" />
+                <ComboBoxItem Content="256 - OneBus" Tag="256" />
+            </ComboBox>
+
+            <Button Content="Build &amp; Run" Click="OnBuildAndRunClick" />
+        </StackPanel>
+
+        <!-- Scratch-style Workspace Tabs -->
+        <TabControl>
+            <TabItem Header="Code (Blocks)">
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="12">
+                    <TextBlock Text="Drop Scratch-style blocks here..." Opacity="0.6" />
+                </Border>
+            </TabItem>
+            <TabItem Header="Tiles &amp; Palettes">
+                <StackPanel Spacing="8" Margin="10">
+                    <TextBlock Text="Use Nesun's built-in editors to draw sprites and tiles:" />
+                    <Button Content="Open Tile Editor" Click="OnOpenTileEditorClick" Width="180" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
