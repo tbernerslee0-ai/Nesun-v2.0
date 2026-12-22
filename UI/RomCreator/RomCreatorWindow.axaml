@@ -48,18 +48,24 @@
                     </DockPanel>
 
                     <!-- Nested C-Block Container (for WhenButtonPressed) -->
-                    <Border IsVisible="{Binding IsEventBlock}"
-                            Background="#22000000" CornerRadius="4" Padding="10,8,6,6" Margin="14,2,0,0">
-                        <StackPanel Spacing="6">
-                            <ItemsControl ItemsSource="{Binding Children}"
-                                          ItemTemplate="{StaticResource ScratchBlockTemplate}" />
-                            <Button Content="+ Add Action Inside"
-                                    Click="OnAddChildBlockClick"
-                                    Tag="{Binding}"
-                                    HorizontalAlignment="Left"
-                                    Padding="8,3" FontSize="12" />
-                        </StackPanel>
-                    </Border>
+<Border IsVisible="{Binding IsEventBlock}"
+        Background="#22000000" CornerRadius="4" Padding="10,8,6,6" Margin="14,2,0,0">
+    <StackPanel Spacing="6">
+        <ItemsControl ItemsSource="{Binding Children}"
+                      ItemTemplate="{StaticResource ScratchBlockTemplate}" />
+
+        <StackPanel Orientation="Horizontal" Spacing="6">
+            <ComboBox ItemsSource="{x:Static rc:ScratchBlock.ChildBlockTypes}"
+                      SelectedItem="{Binding SelectedChildType}"
+                      Width="165" FontSize="12" />
+            <Button Content="+ Add Action Inside"
+                    Click="OnAddChildBlockClick"
+                    Tag="{Binding}"
+                    Padding="8,4" FontSize="12" />
+        </StackPanel>
+    </StackPanel>
+</Border>
+
                 </StackPanel>
             </Border>
         </DataTemplate>
